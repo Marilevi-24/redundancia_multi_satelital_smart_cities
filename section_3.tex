@@ -1,0 +1,43 @@
+\section{Arquitectura Propuesta de Redundancia Multi-Satelital}
+
+\subsection{3.1 Modelo de Capas}
+
+Aunque los enfoques tradicionales de integración satelital tienden a tratar el segmento espacial como una simple extensión de la red terrestre, esta simplificación suele fallar en escenarios de misión crítica. La arquitectura propuesta adopta un modelo de capas estrictamente híbrido que reconoce las diferencias fundamentales entre ambos dominios.
+
+En la capa inferior se sitúa la infraestructura terrestre 5G/6G con sus edge nodes distribuidos en la ciudad inteligente. Por encima, una capa de abstracción de acceso multi-satelital gestiona la diversidad de constelaciones LEO y MEO disponibles. Particularmente llamativo es el hecho de que esta capa intermedia actúa como orquestador inteligente, decidiendo en tiempo real qué enlaces activar según condiciones de visibilidad, carga y criticidad de los datos \cite{Bostani2024}. 
+
+La capa superior incorpora servicios de backup y continuidad explícitos, donde los datos críticos se replican selectivamente en órbita. Este diseño en capas no solo facilita la integración incremental con infraestructuras existentes, sino que permite aislamiento de fallos: un colapso completo de la red terrestre no interrumpe las operaciones esenciales.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Diagrama de la arquitectura propuesta de redundancia multi-satelital. Se ilustran las capas híbridas, flujos de datos críticos y mecanismos de orquestación entre segmentos terrestre y espacial.}
+\label{fig:arquitectura_propuesta}
+\end{figure}
+
+La disponibilidad global del sistema se modela considerando la redundancia paralela entre caminos independientes. Una formulación simplificada pero efectiva se expresa como:
+
+\begin{equation}
+A_{sys} = 1 - \prod_{i=1}^{N} (1 - A_i \cdot V_i)
+\label{eq:disponibilidad}
+\end{equation}
+
+donde \(A_i\) representa la disponibilidad del enlace \(i\) y \(V_i\) su factor de visibilidad efectiva. Este modelo (Eq. 1) permite evaluar cuantitativamente el beneficio de añadir rutas satelitales adicionales.
+
+\subsection{3.2 Protocolos de Orquestación Multi-Constelación}
+
+Uno de los desafíos persistentes al desplegar sistemas multi-satelitales radica en coordinar recursos heterogéneos sin introducir latencia excesiva ni overhead de señalización. El marco propuesto define un conjunto de protocolos de orquestación ligera que operan principalmente en la capa de abstracción mencionada anteriormente.
+
+Estos protocolos incorporan predicción proactiva de ventanas de visibilidad combinada con monitoreo en tiempo real de métricas de calidad de enlace. Resulta revelador observar cómo, a diferencia de soluciones estáticas, nuestra aproximación emplea algoritmos de decisión distribuidos que permiten a los edge nodes terrestres negociar directamente con múltiples proveedores satelitales. 
+
+Lejos de ser un asunto resuelto, la integración efectiva con redes 5G/6G plantea desafíos significativos relacionados con handover suave y gestión de políticas de prioridad \cite{Shayea2024}. Para abordarlos, se implementan mecanismos de pre-autorización de rutas backup y paquetes de contexto que viajan junto con los datos críticos. De esta forma, el failover puede completarse en decenas de milisegundos incluso ante fallos abruptos en la infraestructura terrestre.
+
+\subsection{3.3 Mecanismos de Almacenamiento y Backup Orbital}
+
+Resulta especialmente prometedor el potencial de trasladar conceptos maduros de almacenamiento distribuido hacia el entorno orbital. La propuesta adapta y extiende principios de redundancia tipo RAID al contexto satelital, creando lo que denominamos backups orbitales resilientes.
+
+En este esquema, los datos críticos generados en la Smart City se fragmentan y codifican antes de transmitirse a múltiples satélites pertenecientes a diferentes constelaciones. Inspirados en arquitecturas avanzadas de backup distribuido en órbita \cite{Meegama2026}, implementamos paridad distribuida que permite reconstrucción completa incluso si varios satélites se vuelven temporalmente inaccesibles o experimentan fallos.
+
+Este mecanismo no solo asegura continuidad operativa durante interrupciones terrestres prolongadas, sino que también ofrece protección adicional contra pérdida catastrófica de nodos individuales. No obstante, cabe matizar que el costo en ancho de banda y complejidad computacional a bordo requiere optimizaciones cuidadosas, especialmente en satélites con restricciones energéticas.
+
+En conjunto, las tres capas y sus mecanismos asociados conforman un sistema que va más allá de la mera conectividad redundante: construye una verdadera continuidad operativa para las misiones más exigentes de las ciudades inteligentes del futuro.

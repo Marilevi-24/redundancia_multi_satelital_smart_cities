@@ -1,0 +1,20 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama de arquitectura general multi-capa: muestra ciudades inteligentes en la base conectadas a torres 5G/6G terrestres (íconos simples), nubes de failover, múltiples satélites LEO/MEO en órbitas diferentes con flechas de enlaces redundantes y orquestación central. Incluir bloques de 'Backup Orbital' y 'Misiones Críticas'. Estilo limpio IEEE, líneas precisas, iconografía técnica minimalista (satélites, edificios urbanos, redes), disposición jerárquica clara de capas."
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Taxonomía de redundancia satelital en formato diagrama de árbol o mind-map jerárquico claro: nodo central 'Técnicas de Redundancia Satelital', ramas principales 'Espacial (Multi-Constelación)', 'Temporal (Handover Proactivo)', 'RAID Orbital (O-RAID)', 'Híbrida Terrestre-Satelital'. Sub-ramas con iconos simples (satélites, flechas de failover, bloques de datos). Disposición limpia, líneas precisas, estilo IEEE técnico vectorial."
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama completo de arquitectura multi-capa: base con iconos de ciudad inteligente (edificios, sensores IoT), torres 5G/6G terrestres, capa intermedia de orquestación con flechas bidireccionales a múltiples satélites LEO y MEO en órbitas distintas, capa superior de Backup Orbital con bloques de datos fragmentados y RAID-like. Incluir etiquetas limpias para capas (usar placeholders minimalistas), flechas de failover y flujos de datos críticos. Disposición vertical jerárquica clara, líneas precisas, estilo IEEE vectorial técnico."
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Gráficos comparativos de disponibilidad vs. tiempo: múltiples líneas en un solo plot (Propuesta Multi-Satelital en azul cobalto gruesa, O-RAID en gris oscuro, Mono-LEO en negro punteado). Ejes claros con marcas. Incluir subplot pequeño de latencia promedio. Estilo IEEE técnico vectorial limpio, leyendas minimalistas con líneas y marcadores simples, disposición profesional de figura científica."
+    },
+    "fig5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama de radar o gráfico de trade-offs técnicos: ejes radiales para 'Disponibilidad', 'Latencia', 'Costo', 'Seguridad', 'Complejidad'. Comparación visual con polígonos superpuestos (Propuesta Multi-Satelital vs. Mono-LEO vs. Terrestre). Estilo IEEE limpio, líneas vectoriales precisas, marcadores simples y leyenda minimalista."
+    },
+    "fig7.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama conceptual de roadmap de trabajos futuros: línea temporal horizontal con hitos marcados (Validación en Órbita, Optimización IA, Integración Emergencias, Seguridad Cuántica). Iconos simples de satélites, escudos de seguridad, ciudades inteligentes y flechas de evolución. Disposición limpia tipo flowchart IEEE, líneas vectoriales precisas, estilo minimalista técnico."
+    }
+}

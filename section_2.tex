@@ -1,0 +1,49 @@
+\section{Antecedentes y Estado del Arte}
+
+\subsection{2.1 Evolución de Constelaciones LEO}
+
+Uno de los desafíos persistentes que surge al analizar las comunicaciones satelitales radica en equilibrar cobertura global con latencia aceptable para aplicaciones en tiempo real. Durante las últimas dos décadas, el panorama ha cambiado drásticamente. Las constelaciones en órbita terrestre baja (LEO) han pasado de ser conceptos experimentales a despliegues masivos que prometen revolucionar el acceso a internet y servicios IoT en zonas remotas o densamente pobladas.
+
+Particularmente llamativo es el hecho de que sistemas como Starlink, OneWeb y similares han reducido la latencia típica de cientos de milisegundos en órbitas GEO a rangos de 20-50 ms. Aun así, esta mejora no está exenta de complicaciones. Modelos detallados de tiempos de acceso satelital para servicios IoT de bajo consumo revelan limitaciones importantes relacionadas con la visibilidad intermitente, especialmente en latitudes medias y entornos urbanos con obstrucciones elevadas \cite{Boquet2024}. En muchos casos estudiados, el handover frecuente entre satélites introduce overhead que puede comprometer aplicaciones ultra-confiables.
+
+Esta evolución marca un punto de inflexión. Sin embargo, cabe matizar que la mayoría de despliegues actuales priorizan cobertura masiva sobre resiliencia certificada, dejando espacio considerable para enfoques más sofisticados orientados a misiones críticas.
+
+\subsection{2.2 Técnicas de Redundancia y Failover}
+
+Resulta revelador observar cómo la comunidad técnica ha evolucionado desde redundancia simple basada en enlaces duplicados hacia arquitecturas más inteligentes que operan a escala orbital. Las técnicas convencionales de failover, típicamente reactivas, tienden a generar interrupciones inaceptables en escenarios donde la continuidad debe aproximarse al 99.999\%.
+
+Lejos de ser un asunto resuelto, propuestas recientes exploran conceptos inspirados en sistemas de almacenamiento distribuidos pero adaptados al espacio. Destaca en este sentido la arquitectura O-RAID, que implementa redundancia tipo RAID a nivel de constelación completa para backups ultra-resilientes en órbita \cite{Meegama2026}. Este enfoque permite reconstrucción de datos incluso ante fallos múltiples de satélites individuales, algo que representa un avance significativo respecto a sistemas mono-constelación.
+
+\begin{table}[t]
+\centering
+\caption{Comparativa de constelaciones satelitales principales}
+\label{tab:constelaciones_comparison}
+\begin{tabular}{lccccc}
+\hline
+Constelación & Órbita & N° Satélites (actual/proyectado) & Latencia Típica (ms) & Cobertura & Enfoque Redundancia \\
+\hline
+Starlink & LEO & \textasciitilde 6000 & 20-40 & Global & Moderada \\
+OneWeb & LEO & \textasciitilde 648 & 30-50 & Global & Básica \\
+Iridium NEXT & LEO & 66 & 40-60 & Global & Limitada \\
+O-RAID (Meegama) & Multi-LEO & Variable & 15-45 & Global & Alta (RAID orbital) \\
+Propuesta Multi-Satelital & Híbrida LEO/MEO & Variable & 15-40 & Global & Muy Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+La Tabla 2 sintetiza estas diferencias. Como puede apreciarse, el salto cualitativo no reside únicamente en añadir más satélites, sino en diseñar mecanismos proactivos de orquestación y backup distribuido.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Taxonomía de técnicas de redundancia satelital para comunicaciones críticas. Se clasifican enfoques espaciales, temporales, multi-constelación y RAID orbital.}
+\label{fig:taxonomia_redundancia}
+\end{figure}
+
+\subsection{2.3 Aplicaciones en Infraestructuras Críticas Urbanas}
+
+Aunque los avances en constelaciones LEO han abierto nuevas posibilidades, su aplicación efectiva en entornos de Smart Cities revela brechas importantes. Las infraestructuras críticas urbanas exigen no solo conectividad, sino resiliencia verificable frente a perturbaciones simultáneas en capas terrestres.
+
+Revisiones exhaustivas sobre resiliencia en redes 6G destacan precisamente esta tensión: mientras los enfoques terrestres centran esfuerzos en densificación y diversidad de rutas locales, tienden a subestimar riesgos sistémicos como fallos regionales de energía o ataques coordinados \cite{Khaloopour2024}. En contraste, las soluciones multi-satelitales ofrecen una capa de aislamiento físico valiosa, aunque introducen complejidades propias en términos de seguridad, handover y gestión de recursos compartidos.
+
+En síntesis, el estado del arte muestra progreso notable en componentes individuales. No obstante, persiste una fragmentación clara entre desarrollos satelitales orientados a conectividad masiva y las necesidades específicas de continuidad operativa en misiones críticas urbanas. Esta brecha constituye precisamente el punto de partida de la propuesta que se desarrolla en las siguientes secciones.

@@ -1,0 +1,53 @@
+\section{Metodología y Modelado}
+
+\subsection{4.1 Modelado Estocástico y Simulación}
+
+Uno de los desafíos persistentes al evaluar sistemas multi-satelitales consiste en capturar la dinámica inherentemente aleatoria de los enlaces orbitales. En lugar de depender de simulaciones deterministas simplistas, el presente trabajo emplea un enfoque estocástico completo que integra geometría orbital, patrones de movilidad urbana y variabilidad atmosférica.
+
+Modelos cuantitativos de tiempos de acceso satelital para IoT de bajo consumo sirven de fundamento sólido para esta implementación \cite{Boquet2024}. La simulación desarrollada combina un motor de eventos discretos con trazas orbitales realistas de múltiples constelaciones LEO/MEO. Particularmente llamativo es el hecho de que el handover entre satélites se modela como un proceso markoviano donde la probabilidad de transición depende de la elevación angular y la densidad de obstrucciones urbanas.
+
+La probabilidad de handover exitoso en un intervalo de tiempo \(\Delta t\) se expresa mediante la siguiente relación:
+
+\begin{equation}
+P_{ho}(\Delta t) = 1 - \exp\left(-\lambda \cdot \frac{\theta_{vis}}{\theta_{sat}}\right)
+\label{eq:handover}
+\end{equation}
+
+donde \(\lambda\) representa la tasa de visibilidad efectiva, \(\theta_{vis}\) el ángulo de elevación mínimo y \(\theta_{sat}\) la cobertura angular del satélite (Eq. 2). Esta formulación permite simular miles de escenarios con variabilidad estadística significativa.
+
+\subsection{4.2 Métricas de Evaluación}
+
+Resulta revelador observar cómo las métricas clásicas de rendimiento de red resultan insuficientes cuando se trata de garantizar continuidad operativa en misiones críticas. Por ello, el conjunto de indicadores propuestos combina disponibilidad del servicio, latencia de extremo a extremo, throughput efectivo y tiempo de recuperación ante fallos.
+
+Análisis previos basados en geometría estocástica para rendimiento uplink IoT sobre constelaciones LEO aportan herramientas analíticas valiosas que se incorporan aquí para validar los resultados de simulación \cite{Talgat2024}. Se definió disponibilidad como la fracción de tiempo en que al menos un enlace satelital cumple con los umbrales de calidad para datos críticos. El tiempo de recuperación, por su parte, mide el intervalo entre la detección de un fallo terrestre y la estabilización completa del flujo a través de la ruta backup.
+
+No obstante, cabe matizar que estas métricas deben ponderarse según la criticidad de cada aplicación: una interrupción de segundos puede ser tolerable en monitoreo rutinario pero catastrófica en coordinación de respuesta a emergencias.
+
+\begin{table}[t]
+\centering
+\caption{Parámetros principales de simulación}
+\label{tab:parametros_simulacion}
+\begin{tabular}{lc}
+\hline
+Parámetro & Valor \\
+\hline
+Número de simulaciones Monte Carlo & 5000 \\
+Duración por simulación & 3600 s \\
+Número de satélites simulados & 120 (LEO) + 12 (MEO) \\
+Elevación mínima & 10° \\
+Frecuencia portadora & Ka-band (26 GHz) \\
+Tráfico IoT crítico & 1-50 kbps por nodo \\
+Densidad urbana de obstrucciones & 0.3-0.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+La Tabla 3 resume los valores configurados. Estos parámetros buscan reflejar condiciones realistas de despliegue en ciudades medianas a grandes.
+
+\subsection{4.3 Escenarios de Smart City}
+
+Lejos de limitarse a casos genéricos, la evaluación considera tres escenarios representativos de infraestructuras críticas urbanas. El primero simula operación normal con carga moderada de sensores distribuidos. El segundo replica un fallo masivo de red terrestre causado por sobrecarga o ciberincidente. El tercero modela una situación de desastre natural con obstrucciones dinámicas y picos de tráfico de emergencia.
+
+En todos los casos se modeló una ciudad de 500 km² con 10.000 nodos IoT críticos. La integración de herramientas de geometría estocástica \cite{Talgat2024} resultó especialmente útil para capturar la variabilidad espacial de la cobertura satelital en entornos con edificios altos y cañones urbanos.
+
+Este diseño experimental permite no solo cuantificar mejoras en resiliencia, sino también identificar trade-offs operativos que podrían pasar desapercibidos en análisis más abstractos. Los resultados obtenidos bajo estos escenarios se presentan y analizan en detalle en la siguiente sección.

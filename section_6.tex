@@ -1,0 +1,44 @@
+\section{Discusión}
+
+\subsection{6.1 Implicaciones para Smart Cities}
+
+Resulta revelador observar cómo una capa de redundancia multi-satelital podría redefinir los estándares de resiliencia urbana. Las ciudades inteligentes ya no pueden permitirse interrupciones prolongadas en servicios esenciales. El marco propuesto ofrece precisamente esa continuidad operativa que transforma la conectividad de un punto débil a un activo estratégico.
+
+Tendencias recientes en integración LEO con redes 5G/6G destacan oportunidades importantes, pero también subrayan brechas persistentes en entornos de alta densidad \cite{Shayea2024}. Al habilitar backups orbitales automáticos, las Smart Cities ganarían capacidad para mantener operaciones críticas —gestión de tráfico, monitoreo energético, respuesta a emergencias— incluso ante fallos masivos terrestres. Esto tiene implicaciones profundas en planificación urbana: menos dependencia de infraestructuras subterráneas vulnerables y mayor flexibilidad para expandir servicios IoT en zonas de difícil cableado.
+
+No obstante, cabe matizar que el verdadero impacto dependerá de la integración económica y regulatoria con operadores satelitales existentes. El costo inicial puede parecer elevado, aunque se amortiza rápidamente en términos de reducción de riesgos.
+
+\subsection{6.2 Desafíos de Implementación y Seguridad}
+
+Uno de los desafíos persistentes que surge al analizar despliegues a escala real radica en la complejidad de coordinar sistemas heterogéneos bajo estrictos requisitos de seguridad. Aunque los resultados de simulación son prometedores, llevar esta arquitectura al terreno introduce variables difíciles de modelar completamente: desde variabilidad atmosférica hasta restricciones regulatorias orbitales.
+
+Enfoques de Resilience-by-Design en redes 6G ofrecen un lente valioso para examinar estas limitaciones \cite{Khaloopour2024}. Problemas como el handover seguro entre constelaciones, la protección contra jamming satelital y la gestión de claves criptográficas en entornos de alto dinamismo requieren atención prioritaria. Particularmente llamativo es el hecho de que los mecanismos de backup orbital, mientras aumentan resiliencia, también amplían la superficie de ataque si no se implementan protocolos de autenticación robustos y cifrado extremo a extremo.
+
+Adicionalmente, aspectos regulatorios y de sostenibilidad orbital —como congestión en bandas de frecuencia y gestión de desechos espaciales— representan barreras no técnicas que cualquier despliegue real deberá abordar. Estos desafíos no invalidan la propuesta, pero exigen un diseño cuidadoso y multidisciplinario.
+
+\begin{table}[t]
+\centering
+\caption{Trade-offs técnicos de la redundancia multi-satelital}
+\label{tab:tradeoffs}
+\begin{tabular}{lcc}
+\hline
+Aspecto & Ventajas & Desventajas \\
+\hline
+Disponibilidad & Muy alta (>99.99\%) & Mayor consumo de espectro \\
+Latencia & Competitiva (15-45 ms) & Overhead de orquestación \\
+Costo & Reducción de riesgos & Inversión inicial elevada \\
+Complejidad & Resiliencia superior & Gestión multi-proveedor \\
+Seguridad & Aislamiento físico & Superficie de ataque ampliada \\
+\hline
+\end{tabular}
+\end{table}
+
+La Tabla 5 sintetiza estos compromisos. Como muestra, ningún enfoque es perfecto; el valor reside en seleccionar el balance adecuado según necesidades específicas de cada ciudad.
+
+\subsection{6.3 Comparación con Enfoques Alternativos}
+
+Lejos de ser un asunto resuelto, la comparación con alternativas revela el posicionamiento único de la redundancia multi-satelital. Soluciones basadas exclusivamente en densificación terrestre o edge computing local ofrecen excelente rendimiento en condiciones normales pero fallan dramáticamente ante perturbaciones regionales. En contraste, nuestro enfoque proporciona aislamiento físico inherente.
+
+Respecto a constelaciones mono-proveedor o sistemas GEO, la propuesta multi-constelación entrega mejor diversidad y menor latencia promedio. No obstante, sistemas híbridos avanzados como los explorados en literatura reciente tienden a complementar en lugar de competir. La verdadera fortaleza surge cuando se combina con resiliencia terrestre en lugar de reemplazarla completamente.
+
+En última instancia, esta discusión refuerza que la arquitectura propuesta no representa una solución universal, sino una capa esencial para misiones donde la continuidad operativa justifica la complejidad añadida. Los hallazgos invitan a seguir profundizando en optimizaciones que mitiguen los trade-offs identificados.

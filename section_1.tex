@@ -1,0 +1,42 @@
+\section{Introducción}
+
+\subsection{1.1 Motivación y Problemática}
+
+Resulta particularmente llamativo cómo las Smart Cities han convertido infraestructuras de comunicación en el verdadero sistema nervioso de operaciones urbanas críticas. Desde el monitoreo en tiempo real de tráfico y energía hasta la coordinación inmediata ante desastres, cualquier interrupción prolongada puede escalar rápidamente a consecuencias graves. Aunque las redes terrestres han demostrado gran capacidad en condiciones estables, su vulnerabilidad ante fallos masivos —ya sea por desastres naturales, ciberataques o sobrecargas— sigue representando un riesgo estructural difícil de ignorar.
+
+Estudios recientes sobre sistemas de gestión de emergencias en entornos urbanos inteligentes subrayan precisamente este punto: la dependencia excesiva de enlaces terrestres limita severamente la resiliencia de misiones críticas que requieren datos remotos continuos \cite{Costa2022}. En este contexto, la integración de satélites LEO con redes 5G/6G emerge como una alternativa promisoria. Proyectos concretos han demostrado sinergias interesantes entre constelaciones de órbita baja y redes terrestres para aplicaciones IoT en ciudades, especialmente en monitoreo de energía y sensores distribuidos \cite{Bostani2024}. No obstante, cabe matizar que estas integraciones suelen enfrentar limitaciones notables en entornos urbanos densos, donde la visibilidad satelital, el handover frecuente y la interferencia urbana reducen el rendimiento esperado.
+
+\begin{table}[t]
+\centering
+\caption{Comparación de tecnologías de backup para comunicaciones críticas en Smart Cities}
+\label{tab:backup_comparison}
+\begin{tabular}{lcccc}
+\hline
+Tecnología & Disponibilidad & Latencia (ms) & Costo Relativo & Resiliencia a Fallos Terrestres \\
+\hline
+Redes Terrestres 5G & Alta en condiciones normales & 1-10 & Bajo & Baja \\
+Satélite GEO Único & Media & 500-700 & Medio & Media \\
+Constelación LEO Simple & Alta & 20-50 & Medio-Alto & Alta \\
+Redundancia Multi-Satelital (Propuesta) & Muy Alta & 15-40 & Alto & Muy Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+La Tabla 1 ilustra claramente estas diferencias. Frente a soluciones mono-satelitales o puramente terrestres, un enfoque de redundancia multi-satelital parece ofrecer el equilibrio más robusto para garantizar continuidad operativa cuando las infraestructuras convencionales fallan.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Arquitectura general de redundancia multi-satelital para backups en misiones críticas de Smart Cities. Se muestran las capas de orquestación entre constelaciones LEO/MEO y redes terrestres.}
+\label{fig:arquitectura_general}
+\end{figure}
+
+\subsection{1.2 Contribuciones Principales}
+
+Lejos de ser un asunto resuelto, la literatura reciente sugiere que la verdadera resiliencia requiere ir más allá de la simple adición de enlaces satelitales. Este trabajo propone precisamente un marco sistemático de redundancia multi-satelital orientado a asegurar continuidad operativa mediante backups distribuidos en órbita. La arquitectura integra orquestación inteligente entre múltiples constelaciones, mecanismos de failover automático y estrategias de almacenamiento RAID-like orbital adaptadas a las demandas de datos críticos en ciudades inteligentes.
+
+Al abordar tanto oportunidades como desafíos identificados en la integración LEO-IoT con redes terrestres avanzadas \cite{Shayea2024}, las contribuciones principales incluyen: (i) un modelo arquitectónico híbrido que maximiza disponibilidad sin comprometer latencia aceptable para aplicaciones críticas, (ii) protocolos de orquestación multi-constelación con evaluación cuantitativa de resiliencia, y (iii) un análisis comparativo que demuestra mejoras sustanciales frente a enfoques convencionales. Estas aportaciones buscan cerrar brechas prácticas que persisten en despliegues reales.
+
+\subsection{1.3 Organización del Documento}
+
+El resto del artículo se organiza de manera que facilite la comprensión progresiva del marco propuesto. La Sección 2 revisa antecedentes y estado del arte en constelaciones satelitales y técnicas de redundancia. Posteriormente, la Sección 3 detalla la arquitectura multi-satelital propuesta, mientras que la Sección 4 describe la metodología de modelado y simulación. Los resultados y análisis comparativos aparecen en la Sección 5, seguidos de una discusión crítica de implicaciones, limitaciones y desafíos en la Sección 6. Finalmente, la Sección 7 presenta conclusiones junto con direcciones prometedoras para trabajos futuros.
